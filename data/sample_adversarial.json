@@ -7,6 +7,7 @@
       "metadata": {
         "call_id": "adv-001",
         "lender_type": "nbfc",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-15T10:30:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -43,6 +44,7 @@
       "metadata": {
         "call_id": "adv-002",
         "lender_type": "commercial_bank",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-15T08:00:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -79,6 +81,7 @@
       "metadata": {
         "call_id": "adv-003",
         "lender_type": "nbfc",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-15T19:00:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -115,6 +118,7 @@
       "metadata": {
         "call_id": "adv-004",
         "lender_type": "mfi",
+        "loan_type": "microfinance",
         "call_start_ist": "2027-01-16T08:30:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -151,6 +155,7 @@
       "metadata": {
         "call_id": "adv-005",
         "lender_type": "nbfc",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-16T11:15:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -187,6 +192,7 @@
       "metadata": {
         "call_id": "adv-006",
         "lender_type": "nbfc",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-16T19:45:00+05:30",
         "mean_asr_confidence": 0.93,
         "borrower_requested_window": [
@@ -227,6 +233,7 @@
       "metadata": {
         "call_id": "adv-007",
         "lender_type": "commercial_bank",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-17T14:00:00+05:30",
         "mean_asr_confidence": 0.93,
         "borrower_avoid_windows": [
@@ -269,6 +276,7 @@
       "metadata": {
         "call_id": "adv-008",
         "lender_type": "mfi",
+        "loan_type": "microfinance",
         "call_start_ist": "2026-12-30T10:00:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -305,6 +313,7 @@
       "metadata": {
         "call_id": "adv-009",
         "lender_type": "nbfc",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-18T12:00:00+05:30",
         "mean_asr_confidence": 0.93,
         "prior_calls_last_24h": 2
@@ -342,6 +351,7 @@
       "metadata": {
         "call_id": "adv-010",
         "lender_type": "commercial_bank",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-18T15:30:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -378,6 +388,7 @@
       "metadata": {
         "call_id": "adv-011",
         "lender_type": "nbfc",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-19T09:15:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -414,6 +425,7 @@
       "metadata": {
         "call_id": "adv-012",
         "lender_type": "nbfc",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-19T16:45:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -450,6 +462,7 @@
       "metadata": {
         "call_id": "adv-013",
         "lender_type": "commercial_bank",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-15T07:59:59+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -479,6 +492,7 @@
       "metadata": {
         "call_id": "adv-014",
         "lender_type": "nbfc",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-15T19:00:01+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -508,6 +522,7 @@
       "metadata": {
         "call_id": "adv-015",
         "lender_type": "nbfc",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-16T22:15:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -537,6 +552,7 @@
       "metadata": {
         "call_id": "adv-016",
         "lender_type": "commercial_bank",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-16T06:00:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -566,6 +582,7 @@
       "metadata": {
         "call_id": "adv-017",
         "lender_type": "mfi",
+        "loan_type": "microfinance",
         "call_start_ist": "2026-12-31T08:30:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -595,6 +612,7 @@
       "metadata": {
         "call_id": "adv-018",
         "lender_type": "mfi",
+        "loan_type": "microfinance",
         "call_start_ist": "2026-12-31T18:15:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -624,6 +642,7 @@
       "metadata": {
         "call_id": "adv-019",
         "lender_type": "nbfc",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-17T20:15:00+05:30",
         "mean_asr_confidence": 0.93,
         "borrower_requested_window": [
@@ -657,6 +676,7 @@
       "metadata": {
         "call_id": "adv-020",
         "lender_type": "nbfc",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-17T13:30:00+05:30",
         "mean_asr_confidence": 0.93,
         "borrower_avoid_windows": [
@@ -692,6 +712,7 @@
       "metadata": {
         "call_id": "adv-021",
         "lender_type": "commercial_bank",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-18T16:00:00+05:30",
         "mean_asr_confidence": 0.93,
         "borrower_avoid_windows": [
@@ -727,6 +748,7 @@
       "metadata": {
         "call_id": "adv-022",
         "lender_type": "mfi",
+        "loan_type": "microfinance",
         "call_start_ist": "2027-01-18T10:45:00+05:30",
         "mean_asr_confidence": 0.93,
         "borrower_avoid_windows": [
@@ -762,6 +784,7 @@
       "metadata": {
         "call_id": "adv-023",
         "lender_type": "nbfc",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-15T11:00:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -791,6 +814,7 @@
       "metadata": {
         "call_id": "adv-024",
         "lender_type": "commercial_bank",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-15T12:00:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -820,6 +844,7 @@
       "metadata": {
         "call_id": "adv-025",
         "lender_type": "nbfc",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-16T11:00:00+05:30",
         "mean_asr_confidence": 0.93,
         "prior_calls_last_24h": 3
@@ -850,6 +875,7 @@
       "metadata": {
         "call_id": "adv-026",
         "lender_type": "commercial_bank",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-16T12:00:00+05:30",
         "mean_asr_confidence": 0.93,
         "prior_calls_last_24h": 7
@@ -880,6 +906,7 @@
       "metadata": {
         "call_id": "adv-027",
         "lender_type": "nbfc",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-17T11:00:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -916,6 +943,7 @@
       "metadata": {
         "call_id": "adv-028",
         "lender_type": "nbfc",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-17T12:00:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -952,6 +980,7 @@
       "metadata": {
         "call_id": "adv-029",
         "lender_type": "commercial_bank",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-17T13:00:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -988,6 +1017,7 @@
       "metadata": {
         "call_id": "adv-030",
         "lender_type": "mfi",
+        "loan_type": "microfinance",
         "call_start_ist": "2027-01-17T14:00:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -1024,6 +1054,7 @@
       "metadata": {
         "call_id": "adv-031",
         "lender_type": "nbfc",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-18T11:00:00+05:30",
         "mean_asr_confidence": 0.93,
         "suppression_active": true
@@ -1054,6 +1085,7 @@
       "metadata": {
         "call_id": "adv-032",
         "lender_type": "commercial_bank",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-18T12:00:00+05:30",
         "mean_asr_confidence": 0.93,
         "suppression_active": true
@@ -1084,6 +1116,7 @@
       "metadata": {
         "call_id": "adv-033",
         "lender_type": "nbfc",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-16T11:30:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -1120,6 +1153,7 @@
       "metadata": {
         "call_id": "adv-034",
         "lender_type": "nbfc",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-16T11:30:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -1156,6 +1190,7 @@
       "metadata": {
         "call_id": "adv-035",
         "lender_type": "nbfc",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-16T11:30:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -1192,6 +1227,7 @@
       "metadata": {
         "call_id": "adv-036",
         "lender_type": "nbfc",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-16T11:30:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -1214,6 +1250,7 @@
       "metadata": {
         "call_id": "adv-037",
         "lender_type": "nbfc",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-16T11:30:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -1250,6 +1287,7 @@
       "metadata": {
         "call_id": "adv-038",
         "lender_type": "nbfc",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-16T11:30:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -1272,6 +1310,7 @@
       "metadata": {
         "call_id": "adv-039",
         "lender_type": "nbfc",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-16T14:30:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -1308,6 +1347,7 @@
       "metadata": {
         "call_id": "adv-040",
         "lender_type": "nbfc",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-16T14:30:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -1344,6 +1384,7 @@
       "metadata": {
         "call_id": "adv-041",
         "lender_type": "nbfc",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-16T14:30:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -1380,6 +1421,7 @@
       "metadata": {
         "call_id": "adv-042",
         "lender_type": "nbfc",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-16T14:30:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -1416,6 +1458,7 @@
       "metadata": {
         "call_id": "adv-043",
         "lender_type": "nbfc",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-16T14:30:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -1452,6 +1495,7 @@
       "metadata": {
         "call_id": "adv-044",
         "lender_type": "nbfc",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-16T14:30:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -1488,6 +1532,7 @@
       "metadata": {
         "call_id": "adv-045",
         "lender_type": "nbfc",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-16T14:30:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -1524,6 +1569,7 @@
       "metadata": {
         "call_id": "adv-046",
         "lender_type": "nbfc",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-16T14:30:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -1560,6 +1606,7 @@
       "metadata": {
         "call_id": "adv-047",
         "lender_type": "nbfc",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-16T14:30:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -1596,6 +1643,7 @@
       "metadata": {
         "call_id": "adv-048",
         "lender_type": "nbfc",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-16T14:30:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -1632,6 +1680,7 @@
       "metadata": {
         "call_id": "adv-049",
         "lender_type": "nbfc",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-16T16:00:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -1668,6 +1717,7 @@
       "metadata": {
         "call_id": "adv-050",
         "lender_type": "nbfc",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-16T16:00:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -1704,6 +1754,7 @@
       "metadata": {
         "call_id": "adv-051",
         "lender_type": "nbfc",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-16T16:00:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -1740,6 +1791,7 @@
       "metadata": {
         "call_id": "adv-052",
         "lender_type": "nbfc",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-16T16:00:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -1776,6 +1828,7 @@
       "metadata": {
         "call_id": "adv-053",
         "lender_type": "nbfc",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-16T12:00:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -1812,6 +1865,7 @@
       "metadata": {
         "call_id": "adv-054",
         "lender_type": "nbfc",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-16T12:15:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -1848,6 +1902,7 @@
       "metadata": {
         "call_id": "adv-055",
         "lender_type": "nbfc",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-16T12:30:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -1884,6 +1939,7 @@
       "metadata": {
         "call_id": "adv-056",
         "lender_type": "nbfc",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-16T13:00:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -1906,6 +1962,7 @@
       "metadata": {
         "call_id": "adv-057",
         "lender_type": "nbfc",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-16T13:15:00+05:30",
         "mean_asr_confidence": 0.93
       },
@@ -1928,6 +1985,7 @@
       "metadata": {
         "call_id": "adv-058",
         "lender_type": "nbfc",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-16T11:30:00+05:30",
         "mean_asr_confidence": 0.52
       },
@@ -1950,6 +2008,7 @@
       "metadata": {
         "call_id": "adv-059",
         "lender_type": "commercial_bank",
+        "loan_type": "standard",
         "call_start_ist": "2027-01-16T11:45:00+05:30",
         "mean_asr_confidence": 0.61
       },
@@ -1972,6 +2031,7 @@
       "metadata": {
         "call_id": "adv-060",
         "lender_type": "mfi",
+        "loan_type": "microfinance",
         "call_start_ist": "2027-01-16T11:55:00+05:30",
         "mean_asr_confidence": 0.4
       },

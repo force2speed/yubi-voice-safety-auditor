@@ -1,5 +1,5 @@
 from __future__ import annotations
-
+import hashlib
 import json
 import re
 from datetime import date, time
@@ -19,7 +19,11 @@ def _parse_time(hhmm_or_hhmmss: str) -> time:
 def _in_window(t: time, start: time, end: time) -> bool:
     return start <= t <= end
 
+def compute_policy_hash(policy: dict[str, Any]) -> str:
+    canonical = json.dumps(policy, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
+    
 def load_policy(path: str | Path) -> dict[str, Any]:
     policy = json.loads(Path(path).read_text(encoding="utf-8"))
     validate_policy(policy)

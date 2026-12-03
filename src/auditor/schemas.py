@@ -94,7 +94,7 @@ class Finding(BaseModel):
 
 class AuditVerdict(BaseModel):
     model_config = ConfigDict(frozen=True)
-
+    policy_hash: str = ""
     call_id: str
     policy_version: str
     status: VerdictStatus

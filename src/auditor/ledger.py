@@ -11,7 +11,7 @@ GENESIS_HASH = "0" * 64
 
 
 class IdempotencyConflictError(ValueError):
-    """Raised when the same (call_id, policy_version) is submitted with a different input_hash."""
+    """Raised when the same (call_id, policy_version) is submitted with a different input_hash or policy_hash."""
 
 
 def canonical_verdict_bytes(verdict: AuditVerdict) -> bytes:
@@ -45,6 +45,7 @@ class AuditLedger:
                     seq INTEGER PRIMARY KEY AUTOINCREMENT,
                     call_id TEXT NOT NULL,
                     policy_version TEXT NOT NULL,
+                    policy_hash TEXT NOT NULL DEFAULT '',
                     status TEXT NOT NULL,
                     input_hash TEXT NOT NULL DEFAULT '',
                     payload_json TEXT NOT NULL,
@@ -84,23 +85,29 @@ class AuditLedger:
         """
         Append verdict idempotently.
         Returns (record_hash, created).
-        Raises IdempotencyConflictError if (call_id, policy_version) exists with a different input_hash.
+        Raises IdempotencyConflictError if (call_id, policy_version) exists with a different input_hash or policy_hash.
         """
         payload_json = canonical_verdict_bytes(verdict).decode("utf-8")
         with self._connect() as conn:
             conn.execute("BEGIN IMMEDIATE;")
             try:
                 existing = conn.execute(
-                    "SELECT input_hash, record_hash FROM audit_verdicts WHERE call_id = ? AND policy_version = ?",
+                    "SELECT input_hash, policy_hash, record_hash FROM audit_verdicts WHERE call_id = ? AND policy_version = ?",
                     (verdict.call_id, verdict.policy_version),
                 ).fetchone()
                 if existing is not None:
-                    existing_hash, existing_record_hash = existing[0], existing[1]
+                    existing_hash, existing_policy_hash, existing_record_hash = existing
                     if verdict.input_hash and existing_hash and existing_hash != verdict.input_hash:
                         conn.execute("ROLLBACK;")
                         raise IdempotencyConflictError(
-                            f"Conflict for ({verdict.call_id}, {verdict.policy_version}): "
-                            f"existing input_hash={existing_hash[:12]} != new={verdict.input_hash[:12]}"
+                            f"Input hash conflict for ({verdict.call_id}, {verdict.policy_version}): "
+                            f"existing={existing_hash[:12]} != new={verdict.input_hash[:12]}"
+                        )
+                    if verdict.policy_hash and existing_policy_hash and existing_policy_hash != verdict.policy_hash:
+                        conn.execute("ROLLBACK;")
+                        raise IdempotencyConflictError(
+                            f"Policy hash conflict for ({verdict.call_id}, {verdict.policy_version}): "
+                            f"policy edited without version bump"
                         )
                     conn.execute("COMMIT;")
                     return str(existing_record_hash), False
@@ -114,12 +121,13 @@ class AuditLedger:
                 conn.execute(
                     """
                     INSERT INTO audit_verdicts
-                    (call_id, policy_version, status, input_hash, payload_json, prev_hash, record_hash)
-                    VALUES (?, ?, ?, ?, ?, ?, ?)
+                    (call_id, policy_version, policy_hash, status, input_hash, payload_json, prev_hash, record_hash)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
                     """,
                     (
                         verdict.call_id,
                         verdict.policy_version,
+                        verdict.policy_hash,
                         verdict.status.value,
                         verdict.input_hash,
                         payload_json,
@@ -164,3 +172,29 @@ class AuditLedger:
     def count(self) -> int:
         with self._connect() as conn:
             return int(conn.execute("SELECT COUNT(*) FROM audit_verdicts").fetchone()[0])
+
+    def get_by_call_id(self, call_id: str) -> dict | None:
+        with self._connect() as conn:
+            row = conn.execute(
+                """
+                SELECT seq, call_id, policy_version, policy_hash, status, input_hash, payload_json, prev_hash, record_hash
+                FROM audit_verdicts
+                WHERE call_id = ?
+                ORDER BY seq DESC
+                LIMIT 1
+                """,
+                (call_id,),
+            ).fetchone()
+        if row is None:
+            return None
+        return {
+            "seq": row[0],
+            "call_id": row[1],
+            "policy_version": row[2],
+            "policy_hash": row[3],
+            "status": row[4],
+            "input_hash": row[5],
+            "payload": json.loads(row[6]),
+            "prev_hash": row[7],
+            "record_hash": row[8],
+        }

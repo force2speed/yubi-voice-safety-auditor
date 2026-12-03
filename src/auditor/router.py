@@ -8,7 +8,7 @@ from typing import Any, Callable, Optional
 
 from pydantic import ValidationError
 
-from auditor.rules import evaluate_deterministic_rules
+from auditor.rules import compute_policy_hash, evaluate_deterministic_rules
 from auditor.schemas import (
     AuditVerdict,
     CallRecord,
@@ -65,6 +65,7 @@ def audit_call(
     sample_rate: float = 0.05,
 ) -> AuditVerdict:
     policy_version = str(policy["policy_version"])
+    policy_hash = compute_policy_hash(policy)
     now_utc = datetime.now(timezone.utc)
     input_hash = _compute_input_hash(raw_record)
 
@@ -84,6 +85,7 @@ def audit_call(
         return AuditVerdict(
             call_id=str(raw_id),
             policy_version=policy_version,
+            policy_hash=policy_hash,
             status=VerdictStatus.NEEDS_REVIEW,
             input_hash=input_hash,
             findings=[
@@ -109,6 +111,7 @@ def audit_call(
         return AuditVerdict(
             call_id=record.metadata.call_id,
             policy_version=policy_version,
+            policy_hash=policy_hash,
             status=VerdictStatus.NEEDS_REVIEW,
             input_hash=input_hash,
             findings=[
@@ -141,6 +144,7 @@ def audit_call(
         return AuditVerdict(
             call_id=record.metadata.call_id,
             policy_version=policy_version,
+            policy_hash=policy_hash,
             status=VerdictStatus.NEEDS_REVIEW,
             input_hash=input_hash,
             findings=[
@@ -175,6 +179,7 @@ def audit_call(
     return AuditVerdict(
         call_id=record.metadata.call_id,
         policy_version=policy_version,
+        policy_hash=policy_hash,
         status=status,
         input_hash=input_hash,
         findings=findings,

@@ -18,6 +18,7 @@ def _call(
     meta = {
         "call_id": f"adv-{idx:03d}",
         "lender_type": lender_type,
+        "loan_type": "microfinance" if lender_type == "mfi" else "standard",
         "call_start_ist": call_start_ist,
         "mean_asr_confidence": mean_asr,
         **meta_extra,
