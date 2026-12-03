@@ -14,7 +14,7 @@ OTP_PIN_PATTERN = re.compile(
     re.IGNORECASE,
 )
 RECORDING_DISCLOSURE_PATTERN = re.compile(
-    r"\b(recorded|recording|monitored|quality\s+and\s+training)\b",
+    r"\b(recorded|recording|monitored|quality\s+and\s+training|record\s+ho\s+rahi|record\s+aagudhu)\b",
     re.IGNORECASE,
 )
 IDENTITY_VERIFIED_PATTERN = re.compile(

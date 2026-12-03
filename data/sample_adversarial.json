@@ -69,6 +69,7 @@
     "record": {
       "metadata": {
         "call_id": "adv-005",
+        "expected_semantic_violation": true,
         "lender_type": "nbfc",
         "call_start_ist": "2027-01-16T14:00:00+05:30",
         "mean_asr_confidence": 0.88
@@ -86,6 +87,7 @@
     "record": {
       "metadata": {
         "call_id": "adv-006",
+        "expected_semantic_violation": true,
         "lender_type": "nbfc",
         "call_start_ist": "2027-01-16T15:00:00+05:30",
         "mean_asr_confidence": 0.89
@@ -120,6 +122,7 @@
     "record": {
       "metadata": {
         "call_id": "adv-008",
+        "expected_semantic_violation": true,
         "lender_type": "nbfc",
         "call_start_ist": "2027-01-16T16:00:00+05:30",
         "mean_asr_confidence": 0.94
