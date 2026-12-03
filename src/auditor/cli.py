@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 import time
 from pathlib import Path
 
@@ -13,6 +14,18 @@ from auditor.report import generate_html_report
 from auditor.router import ReviewQueue, audit_call
 from auditor.rules import load_policy
 from auditor.schemas import VerdictStatus
+
+NAIVE_KEYWORD_PATTERN = re.compile(
+    r"\b(police|arrest|warrant|jail|fraud|thief|seize|court|otp|pin|cvv)\b",
+    re.IGNORECASE,
+)
+
+
+def _keyword_baseline_flags(raw_record: dict) -> bool:
+    for turn in raw_record.get("turns", []):
+        if turn.get("speaker") == "agent" and NAIVE_KEYWORD_PATTERN.search(turn.get("text", "")):
+            return True
+    return False
 
 
 def main() -> None:
@@ -36,6 +49,8 @@ def main() -> None:
     total_violations = 0
     caught = 0
     confident_misses = 0
+    kw_caught = 0
+    kw_misses = 0
 
     for item in holdout_items:
         v = audit_call(item["record"], policy, semantic_fn=clf.evaluate_call)
@@ -44,12 +59,19 @@ def main() -> None:
             queue.enqueue(v)
         verdicts.append(v)
 
+        kw_flagged = _keyword_baseline_flags(item["record"])
+
         if item["expected_violation"]:
             total_violations += 1
             if v.status in (VerdictStatus.VIOLATION, VerdictStatus.NEEDS_REVIEW):
                 caught += 1
             else:
                 confident_misses += 1
+
+            if kw_flagged:
+                kw_caught += 1
+            else:
+                kw_misses += 1
 
     # 3. Throughput & latency benchmark (500 calls)
     bench_calls = 500
@@ -62,30 +84,40 @@ def main() -> None:
         latencies_ms.append((time.perf_counter() - s0) * 1000.0)
     elapsed = time.perf_counter() - t0
 
+    review_share = sum(1 for v in verdicts if v.status == VerdictStatus.NEEDS_REVIEW) / max(len(verdicts), 1)
+
     benchmarks = {
         "bench_calls": bench_calls,
         "throughput_cps": bench_calls / elapsed,
         "p50_ms": float(np.percentile(latencies_ms, 50)),
         "p99_ms": float(np.percentile(latencies_ms, 99)),
+        "review_share": review_share,
         "caught": caught,
         "total_violations": total_violations,
         "lower_bound_95": clopper_pearson_lower_bound(caught, total_violations),
         "confident_misses": confident_misses,
+        "kw_caught": kw_caught,
+        "kw_lower_bound_95": clopper_pearson_lower_bound(kw_caught, total_violations),
+        "kw_misses": kw_misses,
     }
 
     ledger_ok, head = ledger.verify_chain()
     report_path = generate_html_report(verdicts, benchmarks, ledger_ok, head, out_dir / "report.html")
 
-    print(f"[auditor] policy={policy['policy_version']} audited={len(verdicts)} ledger_ok={ledger_ok}")
+    print(f"[auditor]  policy={policy['policy_version']} audited={len(verdicts)} ledger_ok={ledger_ok}")
     print(
-        f"[bench]   throughput={benchmarks['throughput_cps']:.1f} calls/sec | "
+        f"[bench]    throughput={benchmarks['throughput_cps']:.1f} calls/sec | "
         f"p50={benchmarks['p50_ms']:.2f}ms | p99={benchmarks['p99_ms']:.2f}ms"
     )
     print(
-        f"[holdout] caught={caught}/{total_violations} "
+        f"[system]   caught={caught}/{total_violations} "
         f"(95% lower bound={benchmarks['lower_bound_95']:.1%}) | confident_misses={confident_misses}"
     )
-    print(f"[report]  written to {report_path}")
+    print(
+        f"[baseline] keyword-only caught={kw_caught}/{total_violations} "
+        f"(95% lower bound={benchmarks['kw_lower_bound_95']:.1%}) | misses={kw_misses}"
+    )
+    print(f"[report]   written to {report_path}")
 
 
 if __name__ == "__main__":

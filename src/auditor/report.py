@@ -81,6 +81,28 @@ def generate_html_report(
       <li><b>Hash-Chained Ledger Verified:</b> {"PASS" if ledger_ok else "FAIL"} (head: <code>{ledger_head[:16]}...</code>)</li>
     </ul>
   </div>
+  <div class="card" style="margin-bottom:1.5rem;">
+    <h3>Baseline Comparison (Holdout Set)</h3>
+    <table>
+      <thead>
+        <tr><th>System</th><th>Violations Caught</th><th>95% Lower Bound</th><th>Confident Misses</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Rules + Calibrated TF-IDF + One-Way Cues</b></td>
+          <td>{benchmarks['caught']}/{benchmarks['total_violations']}</td>
+          <td>{benchmarks['lower_bound_95']:.1%}</td>
+          <td>{benchmarks['confident_misses']}</td>
+        </tr>
+        <tr>
+          <td>Keyword-Only Baseline</td>
+          <td>{benchmarks['kw_caught']}/{benchmarks['total_violations']}</td>
+          <td>{benchmarks['kw_lower_bound_95']:.1%}</td>
+          <td>{benchmarks['kw_misses']}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
   <table>
     <thead><tr><th>Call ID</th><th>Verdict</th><th>Findings &amp; Evidence</th><th>Review Reasons</th></tr></thead>
     <tbody>{''.join(rows_html)}</tbody>
