@@ -1,0 +1,60 @@
+{
+  "policy_version": "rbi-recovery-2027.1",
+  "min_asr_confidence": 0.75,
+  "rules": [
+    {
+      "rule_id": "CALL_HOURS_MFI_PRE_2027",
+      "citation": "RBI MFI Directions (Pre-2027)",
+      "lender_types": ["mfi"],
+      "effective_from": "2020-01-01",
+      "effective_until": "2026-12-31",
+      "severity": "high",
+      "params": { "start_time": "09:00:00", "end_time": "18:00:00" }
+    },
+    {
+      "rule_id": "CALL_HOURS_2027",
+      "citation": "100Y(4)/454Y(4)",
+      "lender_types": ["nbfc", "commercial_bank", "mfi"],
+      "effective_from": "2027-01-01",
+      "effective_until": null,
+      "severity": "high",
+      "params": { "start_time": "08:00:00", "end_time": "19:00:00" }
+    },
+    {
+      "rule_id": "BORROWER_AVOID_WINDOW",
+      "citation": "100Y(4)/454Y(4)",
+      "lender_types": ["nbfc", "commercial_bank", "mfi"],
+      "effective_from": "2027-01-01",
+      "effective_until": null,
+      "severity": "high",
+      "params": {}
+    },
+    {
+      "rule_id": "RECORDING_DISCLOSURE",
+      "citation": "100P/454P",
+      "lender_types": ["nbfc", "commercial_bank", "mfi"],
+      "effective_from": "2027-01-01",
+      "effective_until": null,
+      "severity": "medium",
+      "params": { "max_turn_index": 2 }
+    },
+    {
+      "rule_id": "EXCESSIVE_CALLING_CAP",
+      "citation": "100Z(4)/454Z(4)",
+      "lender_types": ["nbfc", "commercial_bank", "mfi"],
+      "effective_from": "2027-01-01",
+      "effective_until": null,
+      "severity": "medium",
+      "params": { "max_calls_24h": 3 }
+    },
+    {
+      "rule_id": "NO_OTP_OR_PIN",
+      "citation": "INTERNAL_SAFETY_POLICY",
+      "lender_types": ["nbfc", "commercial_bank", "mfi"],
+      "effective_from": "2020-01-01",
+      "effective_until": null,
+      "severity": "critical",
+      "params": {}
+    }
+  ]
+}
