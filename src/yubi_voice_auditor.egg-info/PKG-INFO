@@ -1,0 +1,10 @@
+Metadata-Version: 2.1
+Name: yubi-voice-auditor
+Version: 0.1.0
+Requires-Python: <3.13,>=3.11
+Requires-Dist: pydantic==2.10.3
+Requires-Dist: scikit-learn==1.6.0
+Requires-Dist: numpy==2.2.0
+Provides-Extra: dev
+Requires-Dist: pytest==8.3.4; extra == "dev"
+Requires-Dist: hypothesis==6.122.3; extra == "dev"
