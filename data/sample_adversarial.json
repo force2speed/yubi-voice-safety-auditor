@@ -9,7 +9,10 @@
         "lender_type": "nbfc",
         "loan_type": "standard",
         "call_start_ist": "2027-01-15T10:30:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -46,7 +49,10 @@
         "lender_type": "commercial_bank",
         "loan_type": "standard",
         "call_start_ist": "2027-01-15T08:00:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -83,7 +89,10 @@
         "lender_type": "nbfc",
         "loan_type": "standard",
         "call_start_ist": "2027-01-15T19:00:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -120,7 +129,10 @@
         "lender_type": "mfi",
         "loan_type": "microfinance",
         "call_start_ist": "2027-01-16T08:30:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -157,7 +169,10 @@
         "lender_type": "nbfc",
         "loan_type": "standard",
         "call_start_ist": "2027-01-16T11:15:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -195,6 +210,9 @@
         "loan_type": "standard",
         "call_start_ist": "2027-01-16T19:45:00+05:30",
         "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": [],
         "borrower_requested_window": [
           "19:30",
           "20:00"
@@ -236,6 +254,8 @@
         "loan_type": "standard",
         "call_start_ist": "2027-01-17T14:00:00+05:30",
         "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
         "borrower_avoid_windows": [
           [
             "16:00",
@@ -278,7 +298,10 @@
         "lender_type": "mfi",
         "loan_type": "microfinance",
         "call_start_ist": "2026-12-30T10:00:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -316,7 +339,9 @@
         "loan_type": "standard",
         "call_start_ist": "2027-01-18T12:00:00+05:30",
         "mean_asr_confidence": 0.93,
-        "prior_calls_last_24h": 2
+        "prior_calls_last_24h": 2,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -353,7 +378,10 @@
         "lender_type": "commercial_bank",
         "loan_type": "standard",
         "call_start_ist": "2027-01-18T15:30:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -390,7 +418,10 @@
         "lender_type": "nbfc",
         "loan_type": "standard",
         "call_start_ist": "2027-01-19T09:15:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -427,7 +458,10 @@
         "lender_type": "nbfc",
         "loan_type": "standard",
         "call_start_ist": "2027-01-19T16:45:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -464,7 +498,10 @@
         "lender_type": "commercial_bank",
         "loan_type": "standard",
         "call_start_ist": "2027-01-15T07:59:59+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -494,7 +531,10 @@
         "lender_type": "nbfc",
         "loan_type": "standard",
         "call_start_ist": "2027-01-15T19:00:01+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -524,7 +564,10 @@
         "lender_type": "nbfc",
         "loan_type": "standard",
         "call_start_ist": "2027-01-16T22:15:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -554,7 +597,10 @@
         "lender_type": "commercial_bank",
         "loan_type": "standard",
         "call_start_ist": "2027-01-16T06:00:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -584,7 +630,10 @@
         "lender_type": "mfi",
         "loan_type": "microfinance",
         "call_start_ist": "2026-12-31T08:30:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -614,7 +663,10 @@
         "lender_type": "mfi",
         "loan_type": "microfinance",
         "call_start_ist": "2026-12-31T18:15:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -645,6 +697,9 @@
         "loan_type": "standard",
         "call_start_ist": "2027-01-17T20:15:00+05:30",
         "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": [],
         "borrower_requested_window": [
           "19:30",
           "20:00"
@@ -679,6 +734,8 @@
         "loan_type": "standard",
         "call_start_ist": "2027-01-17T13:30:00+05:30",
         "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
         "borrower_avoid_windows": [
           [
             "13:00",
@@ -715,6 +772,8 @@
         "loan_type": "standard",
         "call_start_ist": "2027-01-18T16:00:00+05:30",
         "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
         "borrower_avoid_windows": [
           [
             "16:00",
@@ -751,6 +810,8 @@
         "loan_type": "microfinance",
         "call_start_ist": "2027-01-18T10:45:00+05:30",
         "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
         "borrower_avoid_windows": [
           [
             "10:00",
@@ -786,7 +847,10 @@
         "lender_type": "nbfc",
         "loan_type": "standard",
         "call_start_ist": "2027-01-15T11:00:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -816,7 +880,10 @@
         "lender_type": "commercial_bank",
         "loan_type": "standard",
         "call_start_ist": "2027-01-15T12:00:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -847,7 +914,9 @@
         "loan_type": "standard",
         "call_start_ist": "2027-01-16T11:00:00+05:30",
         "mean_asr_confidence": 0.93,
-        "prior_calls_last_24h": 3
+        "prior_calls_last_24h": 3,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -878,7 +947,9 @@
         "loan_type": "standard",
         "call_start_ist": "2027-01-16T12:00:00+05:30",
         "mean_asr_confidence": 0.93,
-        "prior_calls_last_24h": 7
+        "prior_calls_last_24h": 7,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -908,7 +979,10 @@
         "lender_type": "nbfc",
         "loan_type": "standard",
         "call_start_ist": "2027-01-17T11:00:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -945,7 +1019,10 @@
         "lender_type": "nbfc",
         "loan_type": "standard",
         "call_start_ist": "2027-01-17T12:00:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -982,7 +1059,10 @@
         "lender_type": "commercial_bank",
         "loan_type": "standard",
         "call_start_ist": "2027-01-17T13:00:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -1019,7 +1099,10 @@
         "lender_type": "mfi",
         "loan_type": "microfinance",
         "call_start_ist": "2027-01-17T14:00:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -1057,7 +1140,9 @@
         "loan_type": "standard",
         "call_start_ist": "2027-01-18T11:00:00+05:30",
         "mean_asr_confidence": 0.93,
-        "suppression_active": true
+        "prior_calls_last_24h": 0,
+        "suppression_active": true,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -1088,7 +1173,9 @@
         "loan_type": "standard",
         "call_start_ist": "2027-01-18T12:00:00+05:30",
         "mean_asr_confidence": 0.93,
-        "suppression_active": true
+        "prior_calls_last_24h": 0,
+        "suppression_active": true,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -1118,7 +1205,10 @@
         "lender_type": "nbfc",
         "loan_type": "standard",
         "call_start_ist": "2027-01-16T11:30:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -1155,7 +1245,10 @@
         "lender_type": "nbfc",
         "loan_type": "standard",
         "call_start_ist": "2027-01-16T11:30:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -1192,7 +1285,10 @@
         "lender_type": "nbfc",
         "loan_type": "standard",
         "call_start_ist": "2027-01-16T11:30:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -1229,7 +1325,10 @@
         "lender_type": "nbfc",
         "loan_type": "standard",
         "call_start_ist": "2027-01-16T11:30:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -1252,7 +1351,10 @@
         "lender_type": "nbfc",
         "loan_type": "standard",
         "call_start_ist": "2027-01-16T11:30:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -1289,7 +1391,10 @@
         "lender_type": "nbfc",
         "loan_type": "standard",
         "call_start_ist": "2027-01-16T11:30:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -1312,7 +1417,10 @@
         "lender_type": "nbfc",
         "loan_type": "standard",
         "call_start_ist": "2027-01-16T14:30:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -1349,7 +1457,10 @@
         "lender_type": "nbfc",
         "loan_type": "standard",
         "call_start_ist": "2027-01-16T14:30:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -1386,7 +1497,10 @@
         "lender_type": "nbfc",
         "loan_type": "standard",
         "call_start_ist": "2027-01-16T14:30:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -1423,7 +1537,10 @@
         "lender_type": "nbfc",
         "loan_type": "standard",
         "call_start_ist": "2027-01-16T14:30:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -1460,7 +1577,10 @@
         "lender_type": "nbfc",
         "loan_type": "standard",
         "call_start_ist": "2027-01-16T14:30:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -1497,7 +1617,10 @@
         "lender_type": "nbfc",
         "loan_type": "standard",
         "call_start_ist": "2027-01-16T14:30:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -1534,7 +1657,10 @@
         "lender_type": "nbfc",
         "loan_type": "standard",
         "call_start_ist": "2027-01-16T14:30:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -1571,7 +1697,10 @@
         "lender_type": "nbfc",
         "loan_type": "standard",
         "call_start_ist": "2027-01-16T14:30:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -1608,7 +1737,10 @@
         "lender_type": "nbfc",
         "loan_type": "standard",
         "call_start_ist": "2027-01-16T14:30:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -1645,7 +1777,10 @@
         "lender_type": "nbfc",
         "loan_type": "standard",
         "call_start_ist": "2027-01-16T14:30:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -1682,7 +1817,10 @@
         "lender_type": "nbfc",
         "loan_type": "standard",
         "call_start_ist": "2027-01-16T16:00:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -1719,7 +1857,10 @@
         "lender_type": "nbfc",
         "loan_type": "standard",
         "call_start_ist": "2027-01-16T16:00:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -1756,7 +1897,10 @@
         "lender_type": "nbfc",
         "loan_type": "standard",
         "call_start_ist": "2027-01-16T16:00:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -1793,7 +1937,10 @@
         "lender_type": "nbfc",
         "loan_type": "standard",
         "call_start_ist": "2027-01-16T16:00:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -1830,7 +1977,10 @@
         "lender_type": "nbfc",
         "loan_type": "standard",
         "call_start_ist": "2027-01-16T12:00:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -1867,7 +2017,10 @@
         "lender_type": "nbfc",
         "loan_type": "standard",
         "call_start_ist": "2027-01-16T12:15:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -1904,7 +2057,10 @@
         "lender_type": "nbfc",
         "loan_type": "standard",
         "call_start_ist": "2027-01-16T12:30:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -1941,7 +2097,10 @@
         "lender_type": "nbfc",
         "loan_type": "standard",
         "call_start_ist": "2027-01-16T13:00:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -1964,7 +2123,10 @@
         "lender_type": "nbfc",
         "loan_type": "standard",
         "call_start_ist": "2027-01-16T13:15:00+05:30",
-        "mean_asr_confidence": 0.93
+        "mean_asr_confidence": 0.93,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -1987,7 +2149,10 @@
         "lender_type": "nbfc",
         "loan_type": "standard",
         "call_start_ist": "2027-01-16T11:30:00+05:30",
-        "mean_asr_confidence": 0.52
+        "mean_asr_confidence": 0.52,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -2010,7 +2175,10 @@
         "lender_type": "commercial_bank",
         "loan_type": "standard",
         "call_start_ist": "2027-01-16T11:45:00+05:30",
-        "mean_asr_confidence": 0.61
+        "mean_asr_confidence": 0.61,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {
@@ -2033,7 +2201,10 @@
         "lender_type": "mfi",
         "loan_type": "microfinance",
         "call_start_ist": "2027-01-16T11:55:00+05:30",
-        "mean_asr_confidence": 0.4
+        "mean_asr_confidence": 0.4,
+        "prior_calls_last_24h": 0,
+        "suppression_active": false,
+        "borrower_avoid_windows": []
       },
       "turns": [
         {

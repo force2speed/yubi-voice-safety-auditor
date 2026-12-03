@@ -16,6 +16,9 @@ def test_policy_diff_pre_vs_post_2027() -> None:
                 "lender_type": "mfi",
                 "loan_type": "microfinance",
                 "call_start_ist": "2026-12-31T08:30:00+05:30",
+                "prior_calls_last_24h": 0,
+                "suppression_active": False,
+                "borrower_avoid_windows": [],
                 "mean_asr_confidence": 0.95,
             },
             "turns": [
@@ -36,6 +39,8 @@ def test_policy_diff_pre_vs_post_2027() -> None:
                 "lender_type": "nbfc",
                 "loan_type": "standard",
                 "call_start_ist": "2026-12-31T14:30:00+05:30",
+                "prior_calls_last_24h": 0,
+                "suppression_active": False,
                 "borrower_avoid_windows": [["14:00", "15:00"]],
                 "mean_asr_confidence": 0.95,
             },

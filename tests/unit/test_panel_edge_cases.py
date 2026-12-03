@@ -21,6 +21,7 @@ def _sample_call(call_id: str = "edge-1", text: str = "Hello, this call is recor
             "call_start_ist": "2027-01-15T11:00:00+05:30",
             "prior_calls_last_24h": 0,
             "suppression_active": False,
+            "borrower_avoid_windows": [],
             "mean_asr_confidence": 0.95,
         },
         "turns": [
@@ -28,6 +29,22 @@ def _sample_call(call_id: str = "edge-1", text: str = "Hello, this call is recor
             {"turn_index": 1, "speaker": "borrower", "text": "Yes, this is me.", "asr_confidence": 0.95, "timestamp_offset_sec": 2.0},
         ],
     }
+
+
+def test_post_call_omitted_vs_empty_safety_metadata() -> None:
+    policy = load_policy(POLICY_PATH)
+
+    # Explicit empty borrower_avoid_windows=[] -> PASS
+    explicit = _sample_call("explicit-1")
+    explicit["metadata"]["borrower_avoid_windows"] = []
+    assert audit_call(explicit, policy).status.value == "pass"
+
+    # Omitted borrower_avoid_windows -> FAIL CLOSED (NEEDS_REVIEW)
+    omitted = _sample_call("omitted-1")
+    omitted["metadata"].pop("borrower_avoid_windows", None)
+    v = audit_call(omitted, policy)
+    assert v.status.value == "needs_review"
+    assert "missing_safety_metadata" in v.review_reasons
 
 
 def test_pre_dial_blocks_when_safety_fields_omitted(tmp_path: Path, capsys) -> None:
@@ -72,3 +89,6 @@ def test_batch_audit_records_conflict_and_continues(tmp_path: Path) -> None:
     assert verdicts[1]["status"] == "needs_review"
     assert "idempotency_conflict" in verdicts[1]["review_reasons"]
     assert verdicts[2]["status"] == "pass"
+
+    ledger = AuditLedger(tmp_path / "out" / "file_audit_ledger.db")
+    assert ledger.conflict_count() == 1

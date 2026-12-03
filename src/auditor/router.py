@@ -18,6 +18,8 @@ from auditor.schemas import (
     VerdictStatus,
 )
 
+REQUIRED_SAFETY_METADATA = {"prior_calls_last_24h", "suppression_active", "borrower_avoid_windows"}
+
 
 class ReviewQueue:
     """Bounded for low/medium items; high/critical items are never dropped."""
@@ -68,6 +70,36 @@ def audit_call(
     policy_hash = compute_policy_hash(policy)
     now_utc = datetime.now(timezone.utc)
     input_hash = _compute_input_hash(raw_record)
+
+    # 0. Fail closed if safety metadata fields are omitted (distinguishes omitted from explicit 0/False/[])
+    if isinstance(raw_record, dict):
+        meta_dict = raw_record.get("metadata")
+        if isinstance(meta_dict, dict):
+            missing_safety = sorted(REQUIRED_SAFETY_METADATA - set(meta_dict.keys()))
+            if missing_safety:
+                return AuditVerdict(
+                    call_id=str(meta_dict.get("call_id", "UNKNOWN")),
+                    policy_version=policy_version,
+                    policy_hash=policy_hash,
+                    status=VerdictStatus.NEEDS_REVIEW,
+                    input_hash=input_hash,
+                    findings=[
+                        Finding(
+                            rule_id="FAIL_CLOSED_MISSING_SAFETY_METADATA",
+                            citation="SYSTEM_INVARIANT",
+                            severity=Severity.HIGH,
+                            source="fail_closed",
+                            message=f"Required safety metadata omitted: {', '.join(missing_safety)}",
+                            evidence=Evidence(
+                                source_type="metadata_field",
+                                metadata_field=missing_safety[0],
+                                excerpt=f"missing={','.join(missing_safety)}",
+                            ),
+                        )
+                    ],
+                    review_reasons=["missing_safety_metadata"],
+                    audited_at_utc=now_utc,
+                )
 
     # 1. Validate schema (fail closed)
     try:

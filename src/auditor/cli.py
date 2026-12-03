@@ -116,13 +116,14 @@ def cmd_audit_file(jsonl_path: Path, policy_path: Path, out_dir: Path) -> int:
             raw: Any = json.loads(line)
         except json.JSONDecodeError:
             raw = {"metadata": {"call_id": f"malformed-line-{line_no}"}}
-        
+
         v = audit_call(raw, policy, semantic_fn=clf.evaluate_call)
         try:
             ledger.append(v)
         except IdempotencyConflictError as exc:
             conflicts += 1
             print(f"[audit] CONFLICT line={line_no}: {exc}", file=sys.stderr)
+            ledger.record_conflict(v, str(exc))
             v = v.model_copy(
                 update={
                     "status": VerdictStatus.NEEDS_REVIEW,

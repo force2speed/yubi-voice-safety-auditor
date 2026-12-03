@@ -55,6 +55,19 @@ class AuditLedger:
                 )
                 """
             )
+            conn.execute(
+                """
+                CREATE TABLE IF NOT EXISTS audit_conflicts (
+                    conflict_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    call_id TEXT NOT NULL,
+                    policy_version TEXT NOT NULL,
+                    new_input_hash TEXT NOT NULL,
+                    new_policy_hash TEXT NOT NULL,
+                    reason TEXT NOT NULL,
+                    recorded_at_utc TEXT NOT NULL
+                )
+                """
+            )
 
     @staticmethod
     def _hash_row(prev_hash: str, status: str, payload_json: str) -> str:
@@ -142,6 +155,36 @@ class AuditLedger:
                 if conn.in_transaction:
                     conn.execute("ROLLBACK;")
                 raise
+
+    def record_conflict(self, verdict: AuditVerdict, reason: str) -> None:
+        """Persist idempotency and policy conflict attempts to the audit_conflicts table."""
+        with self._connect() as conn:
+            conn.execute("BEGIN IMMEDIATE;")
+            try:
+                conn.execute(
+                    """
+                    INSERT INTO audit_conflicts
+                    (call_id, policy_version, new_input_hash, new_policy_hash, reason, recorded_at_utc)
+                    VALUES (?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        verdict.call_id,
+                        verdict.policy_version,
+                        verdict.input_hash,
+                        verdict.policy_hash,
+                        reason,
+                        verdict.audited_at_utc.isoformat(),
+                    ),
+                )
+                conn.execute("COMMIT;")
+            except Exception:
+                if conn.in_transaction:
+                    conn.execute("ROLLBACK;")
+                raise
+
+    def conflict_count(self) -> int:
+        with self._connect() as conn:
+            return int(conn.execute("SELECT COUNT(*) FROM audit_conflicts").fetchone()[0])
 
     def verify_chain(
         self, expected_head: str | None = None, check_anchor: bool = True

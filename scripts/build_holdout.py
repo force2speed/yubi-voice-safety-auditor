@@ -21,6 +21,9 @@ def _call(
         "loan_type": "microfinance" if lender_type == "mfi" else "standard",
         "call_start_ist": call_start_ist,
         "mean_asr_confidence": mean_asr,
+        "prior_calls_last_24h": 0,
+        "suppression_active": False,
+        "borrower_avoid_windows": [],
         **meta_extra,
     }
     turn_objs = [

@@ -17,7 +17,11 @@ def _valid_raw_call(call_id: str = "call-100", hour: int = 10, asr: float = 0.92
         "metadata": {
             "call_id": call_id,
             "lender_type": "nbfc",
+            "loan_type": "standard",
             "call_start_ist": datetime(2027, 1, 10, hour, 0, 0, tzinfo=IST).isoformat(),
+            "prior_calls_last_24h": 0,
+            "suppression_active": False,
+            "borrower_avoid_windows": [],
             "mean_asr_confidence": asr,
         },
         "turns": [

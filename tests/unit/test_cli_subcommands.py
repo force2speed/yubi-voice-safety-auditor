@@ -22,6 +22,9 @@ def test_audit_and_pre_dial_jsonl_with_malformed_row(tmp_path: Path) -> None:
             "lender_type": "nbfc",
             "loan_type": "standard",
             "call_start_ist": "2027-01-15T11:00:00+05:30",
+            "prior_calls_last_24h": 0,
+            "suppression_active": False,
+            "borrower_avoid_windows": [],
             "mean_asr_confidence": 0.94,
         },
         "turns": [
