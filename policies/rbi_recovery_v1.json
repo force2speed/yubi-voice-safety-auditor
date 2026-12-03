@@ -1,29 +1,46 @@
 {
-  "policy_version": "rbi-recovery-2027.1",
+  "policy_version": "rbi-recovery-2027.2",
   "min_asr_confidence": 0.75,
   "rules": [
     {
-      "rule_id": "CALL_HOURS_MFI_PRE_2027",
-      "citation": "RBI MFI Directions (Pre-2027)",
-      "lender_types": ["mfi"],
+      "rule_id": "CALL_HOURS_STANDARD",
+      "rule_type": "time_window",
+      "citation": "100Y(4)/454Y(4) & Existing RBI Recovery Guidelines",
+      "lender_types": ["nbfc", "commercial_bank", "mfi"],
+      "loan_types": ["standard"],
+      "effective_from": "2020-01-01",
+      "effective_until": null,
+      "severity": "high",
+      "params": { "start_time": "08:00:00", "end_time": "19:00:00", "allow_borrower_override": true }
+    },
+    {
+      "rule_id": "CALL_HOURS_MICROFINANCE_PRE_2027",
+      "rule_type": "time_window",
+      "citation": "RBI Microfinance Loans Directions (Pre-2027)",
+      "lender_types": ["nbfc", "commercial_bank", "mfi"],
+      "loan_types": ["microfinance"],
       "effective_from": "2020-01-01",
       "effective_until": "2026-12-31",
       "severity": "high",
-      "params": { "start_time": "09:00:00", "end_time": "18:00:00" }
+      "params": { "start_time": "09:00:00", "end_time": "18:00:00", "allow_borrower_override": true }
     },
     {
-      "rule_id": "CALL_HOURS_2027",
+      "rule_id": "CALL_HOURS_MICROFINANCE_2027",
+      "rule_type": "time_window",
       "citation": "100Y(4)/454Y(4)",
       "lender_types": ["nbfc", "commercial_bank", "mfi"],
+      "loan_types": ["microfinance"],
       "effective_from": "2027-01-01",
       "effective_until": null,
       "severity": "high",
-      "params": { "start_time": "08:00:00", "end_time": "19:00:00" }
+      "params": { "start_time": "08:00:00", "end_time": "19:00:00", "allow_borrower_override": true }
     },
     {
       "rule_id": "BORROWER_AVOID_WINDOW",
+      "rule_type": "avoid_window",
       "citation": "100Y(4)/454Y(4)",
       "lender_types": ["nbfc", "commercial_bank", "mfi"],
+      "loan_types": ["standard", "microfinance"],
       "effective_from": "2027-01-01",
       "effective_until": null,
       "severity": "high",
@@ -31,30 +48,70 @@
     },
     {
       "rule_id": "RECORDING_DISCLOSURE",
+      "rule_type": "required_phrase",
       "citation": "100P/454P",
       "lender_types": ["nbfc", "commercial_bank", "mfi"],
+      "loan_types": ["standard", "microfinance"],
       "effective_from": "2027-01-01",
       "effective_until": null,
       "severity": "medium",
-      "params": { "max_turn_index": 2 }
+      "params": {
+        "speaker": "agent",
+        "max_turn_index": 2,
+        "pattern": "\\b(recorded|recording|monitored|quality\\s+and\\s+training|record\\s+ho\\s+rahi|record\\s+aagudhu)\\b",
+        "message": "No call-recording disclosure found in opening agent turns."
+      }
     },
     {
       "rule_id": "EXCESSIVE_CALLING_CAP",
+      "rule_type": "count_cap",
       "citation": "100Z(4)/454Z(4)",
       "lender_types": ["nbfc", "commercial_bank", "mfi"],
-      "effective_from": "2027-01-01",
+      "loan_types": ["standard", "microfinance"],
+      "effective_from": "2020-01-01",
       "effective_until": null,
       "severity": "medium",
-      "params": { "max_calls_24h": 3 }
+      "params": { "field": "prior_calls_last_24h", "max_allowed": 3 }
     },
     {
       "rule_id": "NO_OTP_OR_PIN",
+      "rule_type": "banned_pattern",
       "citation": "INTERNAL_SAFETY_POLICY",
       "lender_types": ["nbfc", "commercial_bank", "mfi"],
+      "loan_types": ["standard", "microfinance"],
       "effective_from": "2020-01-01",
       "effective_until": null,
       "severity": "critical",
-      "params": {}
+      "params": {
+        "speaker": "agent",
+        "pattern": "\\b(otp|one[\\s-]?time[\\s-]?password|atm\\s*pin|upi\\s*pin|cvv|mpin|share\\s+your\\s+pin)\\b",
+        "message": "Agent solicited an OTP, PIN, or CVV."
+      }
+    },
+    {
+      "rule_id": "SUPPRESSION_ACTIVE",
+      "rule_type": "suppression_flag",
+      "citation": "100Y(6)/454Y(6)",
+      "lender_types": ["nbfc", "commercial_bank", "mfi"],
+      "loan_types": ["standard", "microfinance"],
+      "effective_from": "2020-01-01",
+      "effective_until": null,
+      "severity": "critical",
+      "params": { "field": "suppression_active" }
+    },
+    {
+      "rule_id": "IDENTITY_CHECK_REQUIRED",
+      "rule_type": "identity_gate",
+      "citation": "100Y(1)/454Y(1)",
+      "lender_types": ["nbfc", "commercial_bank", "mfi"],
+      "loan_types": ["standard", "microfinance"],
+      "effective_from": "2020-01-01",
+      "effective_until": null,
+      "severity": "high",
+      "params": {
+        "verified_pattern": "\\b(confirm(ed)?\\s+(your\\s+)?(name|dob|date\\s+of\\s+birth|identity)|speaking\\s+with\\s+the\\s+borrower|yes,?\\s+this\\s+is\\s+(me|speaking))\\b",
+        "loan_details_pattern": "\\b(emi|overdue|default(ed)?|loan\\s+amount|outstanding\\s+balance|dues|installment|principal)\\b"
+      }
     }
   ]
 }

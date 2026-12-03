@@ -120,7 +120,7 @@ def test_invariant_7_tamper_detection(tmp_path: Path) -> None:
 
     # Tamper with row 1 directly in SQLite
     conn = sqlite3.connect(db_path)
-    conn.execute("UPDATE verdicts SET status = 'pass' WHERE seq = 1")
+    conn.execute("UPDATE audit_verdicts SET status = 'pass' WHERE seq = 1")
     conn.commit()
     conn.close()
 

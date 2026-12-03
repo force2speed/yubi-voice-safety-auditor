@@ -36,17 +36,17 @@ class TranscriptTurn(BaseModel):
     asr_confidence: float = Field(..., ge=0.0, le=1.0)
     timestamp_offset_sec: float = Field(..., ge=0.0)
 
-
 class CallMetadata(BaseModel):
     model_config = ConfigDict(frozen=True)
 
     call_id: str = Field(..., min_length=1)
     lender_type: Literal["nbfc", "commercial_bank", "mfi"]
+    loan_type: Literal["standard", "microfinance"] = "standard"
     call_start_ist: datetime  # Must be timezone-aware (+05:30)
-    borrower_requested_window: Optional[tuple[str, str]] = None  # e.g. ("19:30", "20:00")
+    borrower_requested_window: Optional[tuple[str, str]] = None
     borrower_avoid_windows: list[tuple[str, str]] = Field(default_factory=list)
     prior_calls_last_24h: int = Field(default=0, ge=0)
-    suppression_active: bool = False  # e.g. bereavement / medical emergency flag
+    suppression_active: bool = False
     mean_asr_confidence: float = Field(..., ge=0.0, le=1.0)
 
     @model_validator(mode="after")
@@ -102,3 +102,4 @@ class AuditVerdict(BaseModel):
     review_reasons: list[str] = Field(default_factory=list)
     sampled_for_audit: bool = False
     audited_at_utc: datetime
+    input_hash: str = ""

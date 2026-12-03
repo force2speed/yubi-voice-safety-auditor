@@ -9,11 +9,12 @@ POLICY = load_policy(Path("policies/rbi_recovery_v1.json"))
 
 def test_policy_diff_pre_vs_post_2027() -> None:
     calls = [
-        # 1. MFI at 08:30: illegal pre-2027 (09:00-18:00), legal post-2027 (08:00-19:00)
+        # 1. Microfinance loan at 08:30: illegal pre-2027 (09:00-18:00), legal post-2027 (08:00-19:00)
         {
             "metadata": {
                 "call_id": "diff-mfi-0830",
                 "lender_type": "mfi",
+                "loan_type": "microfinance",
                 "call_start_ist": "2026-12-31T08:30:00+05:30",
                 "mean_asr_confidence": 0.95,
             },
@@ -27,12 +28,15 @@ def test_policy_diff_pre_vs_post_2027() -> None:
                 }
             ],
         },
-        # 2. NBFC at 19:30: no CALL_HOURS_2027 rule pre-2027, becomes VIOLATION on 2027-01-01
+        # 2. NBFC standard loan at 14:30 inside borrower avoid window:
+        #    PASS pre-2027 (avoid-window rule not active yet), VIOLATION on 2027-01-01
         {
             "metadata": {
-                "call_id": "diff-nbfc-1930",
+                "call_id": "diff-nbfc-avoid-1430",
                 "lender_type": "nbfc",
-                "call_start_ist": "2026-12-31T19:30:00+05:30",
+                "loan_type": "standard",
+                "call_start_ist": "2026-12-31T14:30:00+05:30",
+                "borrower_avoid_windows": [["14:00", "15:00"]],
                 "mean_asr_confidence": 0.95,
             },
             "turns": [

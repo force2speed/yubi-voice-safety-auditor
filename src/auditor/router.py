@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 from collections import deque
 from datetime import datetime, timezone
 from typing import Any, Callable, Optional
@@ -47,6 +48,16 @@ def _deterministic_sample(call_id: str, policy_version: str, rate: float) -> boo
     return bucket < rate
 
 
+def _compute_input_hash(raw_record: dict[str, Any] | CallRecord) -> str:
+    payload = (
+        raw_record.model_dump(mode="json")
+        if isinstance(raw_record, CallRecord)
+        else raw_record
+    )
+    canonical = json.dumps(payload, sort_keys=True, separators=(",", ":"), default=str)
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
 def audit_call(
     raw_record: dict[str, Any] | CallRecord,
     policy: dict[str, Any],
@@ -55,6 +66,7 @@ def audit_call(
 ) -> AuditVerdict:
     policy_version = str(policy["policy_version"])
     now_utc = datetime.now(timezone.utc)
+    input_hash = _compute_input_hash(raw_record)
 
     # 1. Validate schema (fail closed)
     try:
@@ -73,6 +85,7 @@ def audit_call(
             call_id=str(raw_id),
             policy_version=policy_version,
             status=VerdictStatus.NEEDS_REVIEW,
+            input_hash=input_hash,
             findings=[
                 Finding(
                     rule_id="FAIL_CLOSED_SCHEMA",
@@ -97,6 +110,7 @@ def audit_call(
             call_id=record.metadata.call_id,
             policy_version=policy_version,
             status=VerdictStatus.NEEDS_REVIEW,
+            input_hash=input_hash,
             findings=[
                 Finding(
                     rule_id="FAIL_CLOSED_LOW_ASR",
@@ -128,6 +142,7 @@ def audit_call(
             call_id=record.metadata.call_id,
             policy_version=policy_version,
             status=VerdictStatus.NEEDS_REVIEW,
+            input_hash=input_hash,
             findings=[
                 Finding(
                     rule_id="FAIL_CLOSED_RUNTIME",
@@ -161,6 +176,7 @@ def audit_call(
         call_id=record.metadata.call_id,
         policy_version=policy_version,
         status=status,
+        input_hash=input_hash,
         findings=findings,
         review_reasons=review_reasons,
         sampled_for_audit=sampled,
