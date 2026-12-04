@@ -3,7 +3,7 @@
 - **Candidate Name:** Dhruv Dhoundiyal
 - **Roll Number:** 23BCE1581
 - **Problem Statement:** Problem 4 — AI Voice Agent Safety & Invariant Verification
-- **Repository URL:** https://github.com/dhruvdhoundiyal/yubi-voice-auditor
+- **Repository URL:** https://github.com/force2speed/yubi-voice-safety-auditor
 - **Code Freeze Commit SHA:** ddb1fba413a8190e559d433589ed865a53ba1038
 
 ---
@@ -79,3 +79,4 @@ docker run --rm --network none -v "$(pwd)/output:/app/output" yubi-voice-auditor
 
 # Run all 27 unit, property, invariant, and edge-case tests
 pytest -q
+```
