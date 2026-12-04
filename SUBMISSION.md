@@ -51,7 +51,7 @@ Evaluated on the curated 60-call development set (`data/sample_adversarial.json`
 ## 5. 10× Scaling Bottleneck Analysis
 
 A 10× volume surge from 10–15 calls/sec requires sustained processing of 100–150 calls/sec.
-- **Measured Bottleneck**: Single-writer SQLite WAL with `synchronous=FULL` forces per-transaction `fsync` calls. On the 1,200-request 8-worker burst benchmark, Docker (`--network none`) measures **93.3 calls/sec** (`p50 = 41.27 ms`, `p99 = 775.91 ms`) and Host measures **131.7 calls/sec** (`p50 = 20.34 ms`, `p99 = 1319.32 ms`), with `0` chaos calls slipping as `PASS`. The system is not low-latency under concurrent load.
+- **Measured Bottleneck**: Single-writer SQLite WAL with `synchronous=FULL` forces per-transaction `fsync` calls. On the 1,200-request 8-worker burst benchmark, Docker (`--network none`) measures **87.0 calls/sec** (`p50 = 44.16 ms`, `p99 = 768.42 ms`) and Host measures **131.7 calls/sec** (`p50 = 20.34 ms`, `p99 = 1319.32 ms`), with `0` chaos calls slipping as `PASS`. The system is not low-latency under concurrent load.
 - **Proposed Remediation**: In-process micro-batching (queueing commits to a single writer while checking intra-batch conflicts before commit) to amortize `fsync` overhead (unmeasured), followed by migration to PostgreSQL 16 with serialized chain appends (`ON CONFLICT (call_id, policy_version) DO UPDATE SET call_id = EXCLUDED.call_id RETURNING ...` to verify stored hashes).
 
 ---
@@ -73,7 +73,7 @@ A 10× volume surge from 10–15 calls/sec requires sustained processing of 100�
 ## 8. Verification & Run Commands
 
 ```bash
-# Measured no-cache build + offline run: 2m42s (144.2s build + 18.0s run, under 3-min limit)
+# Measured no-cache build + offline run: 2m07.7s (under 3-min limit)
 docker build --no-cache -t yubi-voice-auditor .
 docker run --rm --network none -v "$(pwd)/output:/app/output" yubi-voice-auditor
 
