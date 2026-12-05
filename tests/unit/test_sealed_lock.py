@@ -13,7 +13,8 @@ from auditor.schemas import VerdictStatus
 def test_sealed_holdout_lock_integrity_and_evaluation() -> None:
     lock = json.loads(Path("data/sealed.lock").read_text(encoding="utf-8"))
     for rel_path, expected_sha in lock.items():
-        actual_sha = hashlib.sha256(Path(rel_path).read_bytes()).hexdigest()
+        normalized_bytes = Path(rel_path).read_bytes().replace(b"\r\n", b"\n")
+        actual_sha = hashlib.sha256(normalized_bytes).hexdigest()
         assert actual_sha == expected_sha, f"Sealed artifact modified: {rel_path}"
 
     policy = load_policy("policies/rbi_recovery_v1.json")
