@@ -22,5 +22,5 @@ jobs:
       - name: Offline Docker build and run
         run: |
           docker build -t yubi-voice-auditor .
-          mkdir -p output
+          mkdir -p output && chmod 777 output
           docker run --rm --network none -v "$(pwd)/output:/app/output" yubi-voice-auditor
