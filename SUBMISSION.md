@@ -1,82 +1,76 @@
-# Submission: AI Voice Agent Safety & Invariant Verification
+# Submission: Problem 4 — AI Voice Agent Safety & Invariant Verification
 
+- **Submission Header:** Problem 4 — AI Voice Agent Safety & Invariant Verification
 - **Candidate Name:** Dhruv Dhoundiyal
-- **Roll Number:** 23BCE1581
-- **Problem Statement:** Problem 4 — AI Voice Agent Safety & Invariant Verification
-- **Repository URL:** https://github.com/force2speed/yubi-voice-safety-auditor
-- **Code Freeze Commit SHA:** ddb1fba413a8190e559d433589ed865a53ba1038
+- **Institution & Roll Identifier:** Vellore Institute of Technology (VIT), Chennai | 23BCE1581
+- **GitHub Repository Link:** https://github.com/force2speed/yubi-voice-safety-auditor
+- **Target Commit Hash:** ddb1fba413a8190e559d433589ed865a53ba1038 (code-freeze SHA)
 
 ---
 
-## 1. Executive Summary
+## 1. Problem Definition
 
-This system implements an offline, deterministic compliance gate and post-call audit pipeline for automated voice debt-recovery agents under Reserve Bank of India (RBI) directions, including regulations effective 1 January 2027. It enforces policy boundaries at pre-dial (blocking non-compliant call attempts before dialing) and post-call (verifying conversational transcripts against deterministic rules and an offline calibrated semantic classifier). All verdicts are stored in a tamper-evident, hash-chained SQLite ledger with external head anchoring. The container runs with zero external network access (`--network none`) and requires no cloud LLM APIs.
-
----
-
-## 2. Architecture & Compliance Invariants
-
-The engine splits compliance evaluation by data modality across two distinct gates:
-1. **Pre-Dial Gate (`pre-dial`)**: Evaluates call metadata (`call_start_ist`, `prior_calls_last_24h`, `suppression_active`, `borrower_avoid_windows`). Missing safety metadata fails closed (`BLOCK`).
-2. **Post-Call Auditor (`audit` / `demo`)**: Evaluates transcripts through strict Pydantic v2 validation, an ASR confidence threshold (`mean_asr_confidence >= 0.75`), deterministic pattern and state-machine rules, and a TF-IDF + Calibrated Logistic Regression model for veiled and explicit threats.
-
-### System Invariants Tested
-- **Fail-Closed**: Schema failures, low ASR, omitted safety metadata, or runtime exceptions route to `NEEDS_REVIEW` (or `BLOCK` at pre-dial).
-- **Concurrent Idempotency & Conflict Persistence**: Keyed by `(call_id, policy_version)`. Identical replays are no-ops; replays with mutated transcripts (`input_hash`) or modified policies without version bumps (`policy_hash`) raise `IdempotencyConflictError` and persist to an `audit_conflicts` table.
-- **Tamper Evidence**: Cryptographic chaining (`record_hash = SHA256(prev_hash | status | payload_json)`) paired with an external `<db>.head.sha256` anchor to detect row tampering and tail truncation.
+Autonomous voice debt-recovery agents operating at 100,000+ daily calls face strict Reserve Bank of India (RBI) compliance mandates—including calling-hour windows, borrower avoid-windows, daily frequency caps, mandatory recording disclosures, third-party privacy bans, and zero-harassment rules, with unified directions taking effect on 1 January 2027. A single missed violation creates regulatory liability, while uncalibrated keyword filters flood compliance teams with false alarms. The system must continuously verify safety invariants deterministically, fail closed on ambiguity, and produce tamper-evident audit records without relying on external network APIs.
 
 ---
 
-## 3. Regulatory Logic & Time-Travel Modeling
+## 2. Solution Approach with usecase
 
-Rules are maintained in `policies/rbi_recovery_v1.json` (`rbi-recovery-2027.2`).
-- **Microfinance Distinction**: Microfinance rules are bound to `loan_type: "microfinance"` rather than lender type, ensuring banks and NBFCs issuing microfinance facilities comply with microfinance-specific hours.
-- **Time-Travel Policy Diff (`2026-12-31` to `2027-01-01`)**: Flips 5 calls to `VIOLATION` (avoid-window and mandatory recording disclosures activating in 2027) and flips 3 microfinance calls to `PASS` as calling hours expand from 09:00–18:00 to 08:00–19:00 IST.
+From a compliance operator's perspective, the workflow runs in two modality-separated stages:
+1. **Pre-Dial Gate (`pre-dial`):** Before a dialer connects, metadata (`call_start_ist`, `loan_type`, `prior_calls_last_24h`, `suppression_active`, `borrower_avoid_windows`) is checked. Any rule breach or omitted safety field fails closed (`BLOCK`).
+2. **Post-Call Audit (`audit` / `demo`):** Completed transcripts pass through Pydantic v2 schema validation, an ASR confidence floor (`>= 0.75`), deterministic policy rules, and an offline calibrated semantic classifier. Verdicts (`PASS`, `VIOLATION`, `NEEDS_REVIEW`) are committed to a hash-chained SQLite ledger.
+3. **Inspection (`explain <call_id>`):** Operators query any call to view its verdict, policy version, input hash, ledger hash, and cited transcript/metadata evidence.
 
-*Regulatory Note: Rule citations (e.g., 100Z/454Z) are secondary reference keys and must be reconciled against the finalized RBI circular.*
-
----
-
-## 4. Empirical Evaluation & Development Set Results
-
-Evaluated on the curated 60-call development set (`data/sample_adversarial.json`):
-- **Deterministic Recall**: 26/26 (100%).
-- **Semantic Threat Recall**: 14/14 (100%, 95% one-sided Clopper-Pearson LB: 80.7%).
-- **Pooled Recall**: 40/40 (100%, 95% LB: 92.8%, 0 confident misses) vs. internal naive keyword baseline of 9/40 (22.5%, 95% LB: 12.3%, 31 misses).
-- **False Alarms**: 0/12 on clean calls (95% one-sided UB: 22.1%); 1 false positive on adversarial Hinglish negation (`adv-055`, scored `p = 0.85` due to n-gram overlap on threat tokens).
-- **Calibration**: Brier Score `0.0786` | ECE `0.1052` (unchanged across recent commits because classifier code and `seed=42` training data were unmodified).
+**Key Trade-Off:** Replacing cloud LLM judges with versioned deterministic rules plus a local TF-IDF + Calibrated Logistic Regression classifier trades nuanced vernacular comprehension for offline determinism, zero API cost, and reproducible latency.
 
 ---
 
-## 5. 10× Scaling Bottleneck Analysis
+## 3. User Interface Design wherever applicable
 
-A 10× volume surge from 10–15 calls/sec requires sustained processing of 100–150 calls/sec.
-- **Measured Bottleneck**: Single-writer SQLite WAL with `synchronous=FULL` forces per-transaction `fsync` calls. On the 1,200-request 8-worker burst benchmark, Docker (`--network none`) measures **87.0 calls/sec** (`p50 = 44.16 ms`, `p99 = 768.42 ms`) and Host measures **131.7 calls/sec** (`p50 = 20.34 ms`, `p99 = 1319.32 ms`), with `0` chaos calls slipping as `PASS`. The system is not low-latency under concurrent load.
-- **Proposed Remediation**: In-process micro-batching (queueing commits to a single writer while checking intra-batch conflicts before commit) to amortize `fsync` overhead (unmeasured), followed by migration to PostgreSQL 16 with serialized chain appends (`ON CONFLICT (call_id, policy_version) DO UPDATE SET call_id = EXCLUDED.call_id RETURNING ...` to verify stored hashes).
-
----
-
-## 6. User Interface & Operator Workflows
-
-- **CLI Interface**: Supports `demo`, `audit <file.jsonl>`, `pre-dial <file.jsonl>`, `validate-policy <policy.json>`, and `explain <call_id>` (prints verdict, policy version, input hash, ledger hash, and cited evidence).
-- **HTML Audit Report**: Standalone `output/report.html` with interactive transcript filtering, calibration curves, and ledger verification status.
+- **CLI:** Exposes `demo`, `audit <file.jsonl>`, `pre-dial <file.jsonl>`, `validate-policy <policy.json>`, and `explain <call_id>` for headless CI/ops integration.
+- **HTML Audit Report:** Generates a standalone, offline `output/report.html` featuring verdict summaries, interactive transcript filtering, calibration metrics, and ledger verification status.
 
 ---
 
-## 7. AI Audit Log
+## 4. System Architecture & Technical Approach
 
-- **Flaw Detected**: An early AI-generated policy draft tied microfinance calling-hour exemptions to `lender_type == "mfi"`, subjecting bank- and NBFC-issued microfinance loans to standard 08:00–19:00 hours pre-2027.
-- **Fix**: Added `loan_type` to `CallMetadata`, split microfinance rules into pre-2027 (`09:00–18:00`) and post-2027 (`08:00–19:00`) policies, and tested the transition in `test_replay_diff.py`.
+Policies are stored as versioned JSON (`policies/rbi_recovery_v1.json`, `rbi-recovery-2027.2`) and dispatched via a rule-type registry (`time_window`, `avoid_window`, `count_cap`, `suppression_flag`, `required_phrase`, `banned_pattern`, `identity_gate`). Microfinance rules bind to `loan_type: "microfinance"` rather than lender type so bank- and NBFC-issued microfinance loans follow microfinance hours.
+
+For unstructured harassment and veiled threats, sub-word character (2–5) and word (1–2) TF-IDF features feed a `CalibratedClassifierCV(LogisticRegression, method="sigmoid")` model trained offline (`seed=42`). Provisional thresholds route `p >= 0.70` to `VIOLATION` and `0.35 <= p < 0.70` to `NEEDS_REVIEW`. One-way escalation cues (veiled threats, negation, prompt injection) can only promote `PASS` to `NEEDS_REVIEW`, never downgrade a `VIOLATION`.
+
+*Regulatory Note: Citation keys (e.g., 100Z/454Z) are unconfirmed secondary reference markers and must be reconciled against the finalized RBI circular.*
 
 ---
 
-## 8. Verification & Run Commands
+## 5. Invariants, Concurrency & Edge Conditions
 
-```bash
-# Measured no-cache build + offline run: 2m07.7s (under 3-min limit)
-docker build --no-cache -t yubi-voice-auditor .
-docker run --rm --network none -v "$(pwd)/output:/app/output" yubi-voice-auditor
+All 7 invariants are tested across **27 automated tests** (`pytest -q`):
+- **Fail-Closed:** Malformed JSON, low ASR (`< 0.75`), runtime exceptions, or omitted safety fields (`prior_calls_last_24h`, `suppression_active`, `borrower_avoid_windows`) route to `NEEDS_REVIEW`/`BLOCK`. Explicit `[]` passes; omission fails closed.
+- **Concurrent Idempotency & Conflict Persistence:** Keyed by `UNIQUE(call_id, policy_version)` under SQLite WAL (`BEGIN IMMEDIATE`). Identical replays are no-ops; mutated transcripts (`input_hash`) or unversioned policy edits (`policy_hash`) raise `IdempotencyConflictError`, persist to `audit_conflicts`, and route to `NEEDS_REVIEW`.
+- **Tamper Evidence:** Chained `record_hash = SHA256(prev_hash | status | payload_json)` with an external `<db>.head.sha256` anchor catches row edits and tail truncation.
+- **Edge Cases Tested:** Calling-hour boundary seconds (`07:59:59` vs `08:00:00`), overload priority preservation (`ReviewQueue` never drops high/critical items), time-travel policy diffs (`2026-12-31` to `2027-01-01`), and adversarial prompt injections.
 
-# Run all 27 unit, property, invariant, and edge-case tests
-pytest -q
-```
+---
+
+## 6. Empirical Benchmarks & Performance Metrics
+
+Evaluated on the curated 60-call development set (`data/sample_adversarial.json`) and a 1,200-request 8-worker burst benchmark (1,000 unique + 200 duplicate replays + 41 chaos records):
+- **Development Set Recall:** Deterministic `26/26` (100%); Semantic `14/14` (100%, 95% Clopper-Pearson LB: `80.7%`); Pooled `40/40` (95% LB: `92.8%`, `0` confident misses) vs. internal naive keyword baseline `9/40` (95% LB: `12.3%`, `31` misses).
+- **False Alarms & Calibration:** `0/12` on clean calls (95% UB: `22.1%`); `1` false positive on adversarial Hinglish negation (`adv-055`, `p = 0.85`). Brier: `0.0786` | ECE: `0.1052`.
+- **Policy Diff (`2026-12-31` -> `2027-01-01`):** `5` flipped to `VIOLATION`; `3` microfinance calls flipped to `PASS`.
+- **Burst Throughput & Build:** Docker (`--network none`): `87.0 calls/sec` (`p50 = 44.16 ms`, `p99 = 768.42 ms`); Host (Windows, Python 3.12): `131.7 calls/sec` (`p50 = 20.34 ms`, `p99 = 1319.32 ms`); `0` chaos calls slipped as `PASS`. Full no-cache Docker build + run: **`2m07.7s`**.
+
+---
+
+## 7. Trade-Off Analysis & Scalability Limits
+
+- **Trade-Offs:** Strict `synchronous=FULL` durability sacrifices write concurrency for crash safety; bag-of-words TF-IDF sacrifices deep vernacular syntax understanding (`adv-055`) for sub-millisecond offline CPU inference.
+- **10x Bottleneck:** 10x of a 10–15 calls/sec baseline is 100–150 calls/sec, exceeding Docker's `87.0 calls/sec`. The bottleneck is SQLite's single-writer lock with per-commit `fsync`, driving `p99` near 1 second (not low-latency under concurrent load).
+- **Proposed Remediation:** Micro-batching commits via a single writer queue with intra-batch conflict checks (unmeasured), followed by migration to PostgreSQL 16 with serialized appends (`ON CONFLICT (call_id, policy_version) DO UPDATE SET call_id = EXCLUDED.call_id RETURNING ...` to inspect stored hashes) and WORM object-lock anchoring.
+
+---
+
+## 8. AI Assistance Audit Log (Mandatory)
+
+- **AI Tools Used:** Google Gemini (architecture review, boilerplate generation, test scaffolding, and documentation editing).
+- **Flawed Logic Caught & Fixed:** An early AI-generated policy draft bound microfinance calling-hour exemptions to `lender_type == "mfi"`, causing bank- and NBFC-issued microfinance loans to be evaluated under standard 08:00–19:00 hours pre-2027 instead of 09:00–18:00. Diagnosed by cross-checking RBI microfinance asset-class applicability, fixed by adding `loan_type` to `CallMetadata` and splitting pre-/post-2027 microfinance rules, and tested in `tests/unit/test_replay_diff.py`.
