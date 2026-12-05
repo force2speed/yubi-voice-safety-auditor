@@ -13,7 +13,7 @@ Offline-first, fail-closed compliance auditor for AI loan-recovery voice calls, 
 make run
 ```
 
-Or run directly via non-root, network-disabled Docker (measured no-cache build + offline run: **2m07.7s**):
+Or run directly via non-root, network-disabled Docker (clean-room Linux CI build + offline run: **56s**; local Windows no-cache: **2m07.7s**):
 
 ```bash
 docker build --no-cache -t yubi-voice-auditor . && docker run --rm --network none -v "$(pwd)/output:/app/output" yubi-voice-auditor

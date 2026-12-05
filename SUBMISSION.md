@@ -55,8 +55,7 @@ Verified across **31 automated tests** (`pytest -q`) and GitHub Actions CI:
 
 - **60-Call Development Set (`data/sample_adversarial.json`):** Deterministic recall `26/26` (100%); Semantic recall `14/14` (100%, 95% Clopper-Pearson LB: `80.7%`); Pooled recall `40/40` (95% LB: `92.8%`) vs. naive keyword baseline `9/40` (95% LB: `12.3%`). Clean-call false alarms: `0/12` (95% UB: `22.1%`); `1` FP on adversarial Hinglish negation (`adv-055`, `p = 0.85`). Brier: `0.0786` | ECE: `0.1052`.
 - **Policy Diff (`2026-12-31` → `2027-01-01`):** `5` flipped to `VIOLATION`; `3` microfinance calls flipped to `PASS`.
-- **1,200-Request 8-Worker Burst & Container:** Docker (`--network none`, non-root `USER auditor`): `87.0 calls/sec` (`p50 = 44.16 ms`, `p99 = 768.42 ms`); Host (Windows, Python 3.12): `131.7 calls/sec` (`p50 = 20.34 ms`, `p99 = 1319.32 ms`); `0` chaos slips. No-cache Docker build + run: **`2m07.7s`**.
-
+- **1,200-Request 8-Worker Burst & Container:** Linux CI Docker (`--network none`, non-root `USER auditor`): `206.7 calls/sec` (`p50 = 11.67 ms`, `p99 = 543.01 ms`, build + run: **`56s`**); local Windows Docker: `87.0 calls/sec` (`p50 = 44.16 ms`, `p99 = 768.42 ms`, no-cache build + run: `2m07.7s`); `0` chaos slips.
 ---
 
 ## 7. Trade-Off Analysis & Scalability Limits
