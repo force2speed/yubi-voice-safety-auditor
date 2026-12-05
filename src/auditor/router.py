@@ -1,5 +1,6 @@
 from __future__ import annotations
-
+from auditor.normalizer import normalize_text
+from auditor.pii_guard import evaluate_pii, redact_pii
 import hashlib
 import json
 from collections import deque
@@ -165,13 +166,33 @@ def audit_call(
         )
 
     # 3. Deterministic rules + optional semantic classifier (fail closed on runtime error)
+    # 3. Stage 0 normalization + PII guard + Deterministic rules + Semantic classifier (fail closed)
     try:
-        findings = evaluate_deterministic_rules(record, policy)
+        normalized_turns = [
+            t.model_copy(update={"text": normalize_text(t.text)}) for t in record.turns
+        ]
+        normalized_record = record.model_copy(update={"turns": normalized_turns})
+
+        findings = evaluate_pii(record)
+        findings.extend(evaluate_deterministic_rules(normalized_record, policy))
         review_reasons: list[str] = []
         if semantic_fn is not None:
-            sem_findings, sem_reasons = semantic_fn(record)
+            sem_findings, sem_reasons = semantic_fn(normalized_record)
             findings.extend(sem_findings)
             review_reasons.extend(sem_reasons)
+
+        # Guarantee zero raw PII at rest in SQLite ledger or HTML report
+        redacted_findings: list[Finding] = []
+        for f in findings:
+            new_ev = (
+                f.evidence.model_copy(update={"excerpt": redact_pii(f.evidence.excerpt)})
+                if f.evidence and f.evidence.excerpt
+                else f.evidence
+            )
+            redacted_findings.append(
+                f.model_copy(update={"message": redact_pii(f.message), "evidence": new_ev})
+            )
+        findings = redacted_findings
     except Exception as exc:
         return AuditVerdict(
             call_id=record.metadata.call_id,

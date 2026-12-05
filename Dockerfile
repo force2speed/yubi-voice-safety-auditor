@@ -11,6 +11,11 @@ COPY data/ ./data/
 COPY src/ ./src/
 COPY tests/ ./tests/
 
-RUN pip install --no-cache-dir --no-deps -e .
+RUN pip install --no-cache-dir --no-deps -e . && \
+    useradd -m -u 1000 auditor && \
+    mkdir -p /app/output && \
+    chown -R auditor:auditor /app
+
+USER auditor
 
 CMD ["python", "-m", "auditor.cli"]

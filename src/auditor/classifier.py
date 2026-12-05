@@ -92,7 +92,12 @@ class SemanticViolationClassifier:
         self.pipeline.fit(list(texts), list(labels))
         self._is_fitted = True
         return self
-
+    def has_usable_features(self, text: str) -> bool:
+        """Return False if text has zero TF-IDF n-gram overlap (e.g., unseen non-Roman script)."""
+        if not self._is_fitted:
+            raise RuntimeError("Classifier must be fitted before inference.")
+        tfidf = self.pipeline.named_steps["tfidf"]
+        return int(tfidf.transform([text]).nnz) > 0
     def predict_proba_violation(self, text: str) -> float:
         if not self._is_fitted:
             raise RuntimeError("Classifier must be fitted before inference.")
@@ -114,7 +119,9 @@ class SemanticViolationClassifier:
             # 3. Agent turns: calibrated semantic classifier + one-way cue phrases
             if turn.speaker != Speaker.AGENT:
                 continue
-
+            if not self.has_usable_features(turn.text):
+                review_reasons.append(f"oov_script_abstain:turn_{turn.turn_index}")
+                continue
             prob = self.predict_proba_violation(turn.text)
 
             if prob >= self.high_threshold:
